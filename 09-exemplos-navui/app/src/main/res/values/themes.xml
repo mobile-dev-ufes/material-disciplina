@@ -21,4 +21,8 @@
         <item name="android:actionMenuTextColor">@color/black</item>
         <item name="colorPrimary">#E1D8EF</item>
     </style>
+
+    <!-- Usados pela MainActivity2 (template Navigation Drawer) -->
+    <style name="Theme.IntroducaoNavigation.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+    <style name="Theme.IntroducaoNavigation.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 </resources>
