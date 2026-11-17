@@ -16,13 +16,15 @@ class SensorsActivity : AppCompatActivity() {
 
     private lateinit var sensorManager: SensorManager
     private lateinit var sensorListener: SensorEventListener
-    private lateinit var acc: Sensor
+    private var acc: Sensor? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivitySensorsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        supportActionBar?.hide()
 
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         acc = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
