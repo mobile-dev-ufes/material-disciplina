@@ -73,7 +73,7 @@ class MainActivity : AppCompatActivity() {
      */
     private fun initOrt() {
         env = OrtEnvironment.getEnvironment()
-        val modelBytes = assets.open("model.onnx").readBytes()
+        val modelBytes = assets.open("quality.onnx").readBytes()
         session = env.createSession(modelBytes)
     }
 
@@ -144,10 +144,15 @@ class MainActivity : AppCompatActivity() {
         )
 
         val output = result[0].value as Array<FloatArray>
-        val prediction = output[0]
+        val raw_pred = output[0][0]
+        val pred = if (raw_pred >= 2.48) "Imagem válida" else "Imagem Inválida"
+        txtResult.text = "${pred}"
 
-        val maxIndex = prediction.indices.maxByOrNull { prediction[it] } ?: -1
-        txtResult.text = "Classe prevista: $maxIndex"
+        // Se fosse uma predição de classes (por exemplo, 6 classes):
+//        val output = result[0].value as Array<FloatArray>
+//        val prediction = output[0]
+//        val maxIndex = prediction.indices.maxByOrNull { prediction[it] } ?: -1
+//        txtResult.text = "Classe prevista: $maxIndex"
     }
 
 
